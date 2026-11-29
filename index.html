@@ -1,0 +1,1077 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gallivanter Media — Independent Travel &amp; Documentary Media</title>
+  <meta name="description" content="Gallivanter Media produces honest rail, transit, food, and cultural travel documentaries across Europe and South Asia — home to @GallivanterDom, @DesiDom, and @GallivanterShorts." />
+
+  <!-- Google Fonts: Plus Jakarta Sans (geometric sans) + Playfair Display (editorial italic serif) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN (Zero build steps required for GitHub Pages) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+          },
+          colors: {
+            ink: '#121626',
+            charcoal: '#4A5060',
+            crimson: {
+              DEFAULT: '#9E3333',
+              hover: '#7F2626',
+              soft: '#FBF3F3',
+            },
+            gold: {
+              DEFAULT: '#B3945B',
+              soft: '#FBF8F1',
+            },
+            cream: '#FAF9F7',
+            hairline: '#EAECEF',
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-white text-charcoal font-sans antialiased selection:bg-crimson/15 selection:text-ink overflow-x-hidden">
+
+  <!-- ===================================================================== -->
+  <!-- 1. MINIMALIST STICKY HEADER                                           -->
+  <!-- ===================================================================== -->
+  <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-hairline">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8">
+      <div class="flex items-center justify-between h-20">
+
+        <!-- Brand Lockup: Gallivanter Compass Logo + Subtle Wordmark -->
+        <!--
+          LOGO ASSET NOTE:
+          Keep "Gallivanter Modern Hybrid Logo nb 2x.jpg" in the same folder as index.html on GitHub Pages
+          (or replace with a transparent PNG using the exact same filename).
+          The inline JS helper below automatically removes the pure-black outer background of the JPG.
+        -->
+        <a href="#home" class="flex items-center gap-3 group focus:outline-none">
+          <img
+            src="Gallivanter Modern Hybrid Logo nb 2x.jpg"
+            alt="Gallivanter Media Compass Logo"
+            class="gallivanter-logo h-12 w-12 object-contain shrink-0 transition-transform duration-200 group-hover:scale-105"
+            onerror="this.onerror=null; this.src='https://placehold.co/96x96/FAF9F7/9E3333?text=GM'; this.classList.add('rounded-full','border','border-hairline');"
+          />
+          <div class="flex flex-col leading-tight">
+            <span class="font-bold text-ink text-[15px] tracking-tight">Gallivanter Media</span>
+            <span class="text-[11px] font-medium tracking-[0.08em] uppercase text-gold">Travel &amp; Documentary</span>
+          </div>
+        </a>
+
+        <!-- Desktop Text Navigation (Matching gallivanterdom.com clean style) -->
+        <nav class="hidden md:flex items-center gap-8" aria-label="Primary Navigation">
+          <a href="#home" data-nav="home" class="nav-link text-sm font-semibold text-crimson transition-colors">
+            Home
+          </a>
+          <a href="#channels" data-nav="channels" class="nav-link text-sm font-medium text-ink hover:text-crimson transition-colors">
+            Channels
+          </a>
+          <a href="#press" data-nav="press" class="nav-link text-sm font-medium text-ink hover:text-crimson transition-colors">
+            Press
+          </a>
+          <a href="#team" data-nav="team" class="nav-link text-sm font-medium text-ink hover:text-crimson transition-colors">
+            Team
+          </a>
+          <a href="#contact" data-nav="contact" class="nav-link text-sm font-medium text-ink hover:text-crimson transition-colors">
+            Contact
+          </a>
+        </nav>
+
+        <!-- Mobile Menu Toggle -->
+        <button
+          id="mobile-menu-btn"
+          type="button"
+          class="md:hidden inline-flex items-center justify-center p-3 rounded-lg text-ink hover:bg-cream transition-colors focus:outline-none"
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+          aria-label="Open navigation menu"
+        >
+          <svg id="icon-hamburger" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6.5h16M4 12h16M4 17.5h16" />
+          </svg>
+          <svg id="icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Navigation -->
+    <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-hairline px-5 pt-3 pb-6 space-y-1">
+      <a href="#home" class="mobile-link block px-3 py-3 rounded-lg text-base font-semibold text-crimson bg-crimson-soft/60">
+        Home
+      </a>
+      <a href="#channels" class="mobile-link block px-3 py-3 rounded-lg text-base font-medium text-ink hover:bg-cream">
+        Channels
+      </a>
+      <a href="#press" class="mobile-link block px-3 py-3 rounded-lg text-base font-medium text-ink hover:bg-cream">
+        Press Coverage (10)
+      </a>
+      <a href="#team" class="mobile-link block px-3 py-3 rounded-lg text-base font-medium text-ink hover:bg-cream">
+        Team
+      </a>
+      <a href="#contact" class="mobile-link block px-3 py-3 rounded-lg text-base font-medium text-ink hover:bg-cream">
+        Contact
+      </a>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- =================================================================== -->
+    <!-- 2. HERO SECTION (Mirroring gallivanterdom.com's airy 2-col layout)  -->
+    <!-- =================================================================== -->
+    <section id="home" class="bg-white pt-12 pb-14 sm:pt-20 sm:pb-20 lg:pt-24 lg:pb-20">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8">
+
+        <!-- Main Two-Column Editorial Hero -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+
+          <!-- Left Column: Signature Typography Lockup -->
+          <div class="lg:col-span-7 text-left">
+            <p class="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.18em] text-gold mb-5">
+              Independent Travel &amp; Documentary Media
+            </p>
+
+            <h1 class="text-ink tracking-tight mb-5">
+              <span class="block font-sans font-bold text-3xl sm:text-5xl lg:text-[54px] leading-[1.12] tracking-[-0.025em]">
+                Hello folks, we&rsquo;re
+              </span>
+              <span class="block font-serif italic font-medium text-5xl sm:text-6xl lg:text-[72px] leading-[1.12] text-ink mt-1 mb-4">
+                Gallivanter Media
+              </span>
+            </h1>
+
+            <p class="font-sans font-medium text-lg sm:text-xl lg:text-[22px] text-ink/90 leading-snug max-w-xl mb-9 tracking-[-0.01em]">
+              Honest rail, transit &amp; cultural travel across Europe and South Asia
+            </p>
+
+            <!-- Action Row -->
+            <div class="flex flex-wrap items-center gap-5 sm:gap-7">
+              <a
+                href="#contact"
+                class="inline-flex items-center justify-center px-7 py-3.5 rounded-lg bg-crimson hover:bg-crimson-hover text-white font-semibold text-sm sm:text-[15px] transition-colors shadow-sm"
+              >
+                Partner With Us
+              </a>
+              <a
+                href="#press"
+                class="inline-flex items-center gap-1.5 py-2 text-sm sm:text-[15px] font-semibold text-ink hover:text-crimson transition-colors group"
+              >
+                <span>View Press Coverage</span>
+                <span class="inline-block transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true">&rarr;</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Right Column: Vertical Oval Portrait of Dom (PP.jpg) -->
+          <!--
+            PROFILE PHOTO ASSET NOTE:
+            Keep "PP.jpg" in the same folder as index.html on GitHub Pages.
+          -->
+          <div class="lg:col-span-5 flex justify-center lg:justify-end">
+            <div class="relative w-full max-w-[270px] sm:max-w-[320px] lg:max-w-[350px] aspect-[4/4.85]">
+              <img
+                src="PP.jpg"
+                alt="Dom — Founder and Host of Gallivanter Media"
+                class="w-full h-full rounded-[50%] object-cover object-[center_20%] border border-hairline shadow-[0_18px_45px_rgba(18,22,38,0.08)]"
+                onerror="this.onerror=null; this.src='https://placehold.co/400x485/FAF9F7/121626?text=Dom';"
+              />
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Bottom of Hero: Minimalist Horizontal Quick-Links Bar (Echoing gallivanterdom.com) -->
+        <div class="mt-14 sm:mt-20 pt-8 border-t border-hairline flex flex-wrap items-center justify-center sm:justify-end gap-x-7 gap-y-3 text-sm font-medium text-ink">
+          <a href="https://www.youtube.com/@gallivanterdom" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 hover:text-crimson transition-colors py-1">
+            <svg class="w-4 h-4 text-ink/75" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
+            </svg>
+            <span>@GallivanterDom</span>
+          </a>
+
+          <a href="https://www.youtube.com/@desidom" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 hover:text-crimson transition-colors py-1">
+            <svg class="w-4 h-4 text-ink/75" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
+            </svg>
+            <span>@DesiDom</span>
+          </a>
+
+          <a href="https://www.youtube.com/@gallivantershorts" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 hover:text-crimson transition-colors py-1">
+            <svg class="w-4 h-4 text-ink/75" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M17.77 10.32l-1.2-.5L18 9.06c1.84-.96 2.53-3.23 1.56-5.06s-3.24-2.53-5.07-1.56L6 6.94c-1.29.68-2.07 2.04-2 3.49.07 1.42.93 2.67 2.22 3.25.03.01 1.2.5 1.2.5L6 14.93c-1.83.97-2.53 3.24-1.56 5.07.97 1.83 3.24 2.53 5.07 1.56l8.5-4.5c1.29-.68 2.06-2.04 1.99-3.49-.07-1.42-.94-2.68-2.23-3.25zM10 14.65v-5.3L15 12l-5 2.65z" />
+            </svg>
+            <span>@GallivanterShorts</span>
+          </a>
+
+          <a href="https://www.instagram.com/desidominic" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 hover:text-crimson transition-colors py-1">
+            <svg class="w-4 h-4 text-ink/75" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="2.5" y="2.5" width="19" height="19" rx="5" />
+              <circle cx="12" cy="12" r="4.2" />
+              <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+            </svg>
+            <span>Instagram</span>
+          </a>
+        </div>
+
+        <!-- Subtle Monochrome "As Featured In" Press Logo Strip -->
+        <div class="mt-8 pt-6 border-t border-hairline/80 flex flex-col md:flex-row md:items-center gap-3 md:gap-6">
+          <span class="text-[11px] font-semibold uppercase tracking-[0.15em] text-gold shrink-0">
+            As Featured In
+          </span>
+          <div class="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs sm:text-[13px] font-semibold tracking-tight text-charcoal/80">
+            <a href="#press" class="hover:text-ink transition-colors">NDTV</a>
+            <span class="text-hairline" aria-hidden="true">&middot;</span>
+            <a href="#press" class="hover:text-ink transition-colors">The Economic Times</a>
+            <span class="text-hairline" aria-hidden="true">&middot;</span>
+            <a href="#press" class="hover:text-ink transition-colors">Navbharat Times</a>
+            <span class="text-hairline" aria-hidden="true">&middot;</span>
+            <a href="#press" class="hover:text-ink transition-colors">Onet</a>
+            <span class="text-hairline" aria-hidden="true">&middot;</span>
+            <a href="#press" class="hover:text-ink transition-colors">Wprost</a>
+            <span class="text-hairline" aria-hidden="true">&middot;</span>
+            <a href="#press" class="hover:text-ink transition-colors">Gazeta Wyborcza</a>
+            <span class="text-hairline" aria-hidden="true">&middot;</span>
+            <a href="#press" class="hover:text-ink transition-colors">WP Finanse</a>
+            <span class="text-hairline" aria-hidden="true">&middot;</span>
+            <a href="#press" class="hover:text-ink transition-colors">Gazeta.pl</a>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 3. OUR CHANNELS & SOCIALS (#channels)                               -->
+    <!-- =================================================================== -->
+    <section id="channels" class="bg-cream border-y border-hairline py-20 sm:py-24">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8">
+
+        <!-- Section Header -->
+        <div class="max-w-2xl mb-14">
+          <p class="text-[11px] font-semibold uppercase tracking-[0.16em] text-crimson mb-2.5">
+            The Network
+          </p>
+          <h2 class="font-sans font-bold text-3xl sm:text-4xl text-ink tracking-[-0.02em] mb-3.5">
+            Our Channels &amp; <span class="font-serif italic font-medium">Socials</span>
+          </h2>
+          <p class="text-charcoal text-base sm:text-[17px] leading-relaxed">
+            Dedicated regional brands built for distinct audiences&mdash;ensuring every episode and brand integration lands with high-intent viewers.
+          </p>
+        </div>
+
+        <!-- 3-Column Editorial Channel Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-7">
+
+          <!-- Card 1: @GallivanterDom -->
+          <article class="flex flex-col justify-between bg-white rounded-xl border border-hairline p-7 sm:p-8 shadow-[0_2px_12px_rgba(18,22,38,0.03)] hover:border-gold/60 transition-colors">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-5">
+                <span class="inline-flex items-center px-2.5 py-1 rounded-md text-[11px] font-semibold tracking-wide uppercase bg-cream text-ink border border-hairline">
+                  Flagship &middot; Europe &amp; Poland
+                </span>
+              </div>
+
+              <h3 class="font-sans font-bold text-2xl text-ink tracking-tight mb-3">
+                @GallivanterDom
+              </h3>
+
+              <p class="text-charcoal text-[15px] leading-relaxed mb-7">
+                Modern transit, cross-border trains, and honest travel storytelling across Poland, the UK, and wider Europe. Consistently pulling <strong class="font-semibold text-ink">30k&ndash;51k+ views</strong> on core European uploads.
+              </p>
+            </div>
+
+            <div class="pt-5 border-t border-hairline">
+              <p class="text-[11px] font-semibold uppercase tracking-[0.12em] text-gold mb-3.5">
+                Official Links
+              </p>
+              <div class="flex flex-wrap gap-2">
+                <a href="https://www.youtube.com/@gallivanterdom" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium text-ink bg-cream hover:bg-crimson hover:text-white border border-hairline hover:border-crimson transition-colors">
+                  <svg class="w-3.5 h-3.5 shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+                  <span>YouTube</span>
+                </a>
+                <a href="https://www.facebook.com/gallivanterdom" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium text-ink bg-cream hover:bg-crimson hover:text-white border border-hairline hover:border-crimson transition-colors">
+                  <svg class="w-3.5 h-3.5 shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z"/></svg>
+                  <span>Facebook</span>
+                </a>
+                <a href="https://www.tiktok.com/@gallivanterdom" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium text-ink bg-cream hover:bg-crimson hover:text-white border border-hairline hover:border-crimson transition-colors">
+                  <svg class="w-3.5 h-3.5 shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
+                  <span>TikTok</span>
+                </a>
+                <a href="https://www.snapchat.com/add/gallivanterdom" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium text-ink bg-cream hover:bg-crimson hover:text-white border border-hairline hover:border-crimson transition-colors">
+                  <svg class="w-3.5 h-3.5 shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.01 2c-3.04 0-5.41 2.13-5.6 5.2-.04.64.02 1.54.08 2.18-.28.14-.63.06-.92-.06-.22-.09-.46-.14-.69-.14-.55 0-1.01.36-1.04.86-.03.47.34.86.98 1.13.45.19.99.38 1.18.67.12.18.08.42-.03.68-.51 1.19-1.76 2.57-3.42 3.12-.34.11-.57.38-.54.71.03.39.46.72 1.24.91.37.09.68.18.84.33.12.11.17.34.23.58.11.42.26.71.65.77.26.04.58-.01.96-.08.45-.08.99-.18 1.6-.07.76.14 1.38.63 2.15 1.13.73.47 1.56.99 2.34.99s1.61-.52 2.34-.99c.77-.5 1.39-.99 2.15-1.13.61-.11 1.15-.01 1.6.07.38.07.7.12.96.08.39-.06.54-.35.65-.77.06-.24.11-.47.23-.58.16-.15.47-.24.84-.33.78-.19 1.21-.52 1.24-.91.03-.33-.2-.6-.54-.71-1.66-.55-2.91-1.93-3.42-3.12-.11-.26-.15-.5-.03-.68.19-.29.73-.48 1.18-.67.64-.27 1.01-.66.98-1.13-.03-.5-.49-.86-1.04-.86-.23 0-.47.05-.69.14-.29.12-.64.2-.92.06.06-.64.12-1.54.08-2.18C17.42 4.13 15.05 2 12.01 2z"/></svg>
+                  <span>Snapchat</span>
+                </a>
+                <a href="https://gallivanterdom.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium text-ink bg-cream hover:bg-crimson hover:text-white border border-hairline hover:border-crimson transition-colors">
+                  <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5a14.5 14.5 0 0 1 0 19M12 2.5a14.5 14.5 0 0 0 0 19"/></svg>
+                  <span>Website</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 2: @DesiDom -->
+          <article class="flex flex-col justify-between bg-white rounded-xl border border-hairline p-7 sm:p-8 shadow-[0_2px_12px_rgba(18,22,38,0.03)] hover:border-gold/60 transition-colors">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-5">
+                <span class="inline-flex items-center px-2.5 py-1 rounded-md text-[11px] font-semibold tracking-wide uppercase bg-crimson-soft text-crimson border border-crimson/20">
+                  South Asia &middot; Rail &amp; Culture
+                </span>
+              </div>
+
+              <h3 class="font-sans font-bold text-2xl text-ink tracking-tight mb-3">
+                @DesiDom
+              </h3>
+
+              <p class="text-charcoal text-[15px] leading-relaxed mb-7">
+                Exploring real life across South Asia &mdash; metros, iconic trains, food, cities, and daily culture. Fast breakout momentum (<strong class="font-semibold text-ink">17k &rarr; 26k &rarr; 40k</strong> across launch uploads) with an 85% India + 9.2% US/UK/CA/UAE diaspora audience (89% aged 25+, 93% male).
+              </p>
+            </div>
+
+            <div class="pt-5 border-t border-hairline">
+              <p class="text-[11px] font-semibold uppercase tracking-[0.12em] text-gold mb-3.5">
+                Official Links
+              </p>
+              <div class="flex flex-wrap gap-2">
+                <a href="https://www.youtube.com/@desidom" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium text-ink bg-cream hover:bg-crimson hover:text-white border border-hairline hover:border-crimson transition-colors">
+                  <svg class="w-3.5 h-3.5 shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+                  <span>YouTube</span>
+                </a>
+                <a href="https://www.instagram.com/desidominic" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium text-ink bg-cream hover:bg-crimson hover:text-white border border-hairline hover:border-crimson transition-colors">
+                  <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+                  <span>Instagram @desidominic</span>
+                </a>
+                <a href="https://www.tiktok.com/@desidominic" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium text-ink bg-cream hover:bg-crimson hover:text-white border border-hairline hover:border-crimson transition-colors">
+                  <svg class="w-3.5 h-3.5 shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
+                  <span>TikTok @desidominic</span>
+                </a>
+                <a href="https://www.facebook.com/DesiDominic" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium text-ink bg-cream hover:bg-crimson hover:text-white border border-hairline hover:border-crimson transition-colors">
+                  <svg class="w-3.5 h-3.5 shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z"/></svg>
+                  <span>Facebook</span>
+                </a>
+                <a href="https://www.snapchat.com/add/desidominic" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium text-ink bg-cream hover:bg-crimson hover:text-white border border-hairline hover:border-crimson transition-colors">
+                  <svg class="w-3.5 h-3.5 shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.01 2c-3.04 0-5.41 2.13-5.6 5.2-.04.64.02 1.54.08 2.18-.28.14-.63.06-.92-.06-.22-.09-.46-.14-.69-.14-.55 0-1.01.36-1.04.86-.03.47.34.86.98 1.13.45.19.99.38 1.18.67.12.18.08.42-.03.68-.51 1.19-1.76 2.57-3.42 3.12-.34.11-.57.38-.54.71.03.39.46.72 1.24.91.37.09.68.18.84.33.12.11.17.34.23.58.11.42.26.71.65.77.26.04.58-.01.96-.08.45-.08.99-.18 1.6-.07.76.14 1.38.63 2.15 1.13.73.47 1.56.99 2.34.99s1.61-.52 2.34-.99c.77-.5 1.39-.99 2.15-1.13.61-.11 1.15-.01 1.6.07.38.07.7.12.96.08.39-.06.54-.35.65-.77.06-.24.11-.47.23-.58.16-.15.47-.24.84-.33.78-.19 1.21-.52 1.24-.91.03-.33-.2-.6-.54-.71-1.66-.55-2.91-1.93-3.42-3.12-.11-.26-.15-.5-.03-.68.19-.29.73-.48 1.18-.67.64-.27 1.01-.66.98-1.13-.03-.5-.49-.86-1.04-.86-.23 0-.47.05-.69.14-.29.12-.64.2-.92.06.06-.64.12-1.54.08-2.18C17.42 4.13 15.05 2 12.01 2z"/></svg>
+                  <span>Snapchat @desidominic</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 3: @GallivanterShorts -->
+          <article class="flex flex-col justify-between bg-white rounded-xl border border-hairline p-7 sm:p-8 shadow-[0_2px_12px_rgba(18,22,38,0.03)] hover:border-gold/60 transition-colors">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-5">
+                <span class="inline-flex items-center px-2.5 py-1 rounded-md text-[11px] font-semibold tracking-wide uppercase bg-gold-soft text-ink border border-gold/30">
+                  Vertical Video &middot; 5.6K+ Subs
+                </span>
+              </div>
+
+              <h3 class="font-sans font-bold text-2xl text-ink tracking-tight mb-3">
+                @GallivanterShorts
+              </h3>
+
+              <p class="text-charcoal text-[15px] leading-relaxed mb-7">
+                Dedicated short-form channel driving millions of high-velocity discovery views across European tech, rail, and travel moments.
+              </p>
+            </div>
+
+            <div class="pt-5 border-t border-hairline">
+              <p class="text-[11px] font-semibold uppercase tracking-[0.12em] text-gold mb-3.5">
+                Official Links
+              </p>
+              <div class="flex flex-wrap gap-2">
+                <a href="https://www.youtube.com/@gallivantershorts" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium text-ink bg-cream hover:bg-crimson hover:text-white border border-hairline hover:border-crimson transition-colors">
+                  <svg class="w-3.5 h-3.5 shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+                  <span>YouTube</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 4. PRESS COVERAGE (#press)                                          -->
+    <!-- =================================================================== -->
+    <section id="press" class="bg-white py-20 sm:py-24">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8">
+
+        <!-- Header & Pill Filter Bar -->
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
+          <div class="max-w-2xl">
+            <p class="text-[11px] font-semibold uppercase tracking-[0.16em] text-crimson mb-2.5">
+              In The News
+            </p>
+            <h2 class="font-sans font-bold text-3xl sm:text-4xl text-ink tracking-[-0.02em] mb-3.5">
+              Press <span class="font-serif italic font-medium">Coverage</span>
+            </h2>
+            <p class="text-charcoal text-base sm:text-[17px] leading-relaxed">
+              National print and broadcast outlets across Poland and India regularly feature our rail journeys, infrastructure reviews, and everyday cultural observations.
+            </p>
+          </div>
+
+          <!-- Clean Pill Filter Tabs -->
+          <div class="inline-flex flex-wrap items-center gap-2 self-start" role="tablist" aria-label="Filter press articles by channel">
+            <button
+              type="button"
+              data-filter="all"
+              role="tab"
+              aria-selected="true"
+              class="press-tab px-4 py-2 rounded-full text-xs sm:text-sm font-semibold border transition-colors bg-crimson text-white border-crimson"
+            >
+              All Coverage (10)
+            </button>
+            <button
+              type="button"
+              data-filter="gallivanterdom"
+              role="tab"
+              aria-selected="false"
+              class="press-tab px-4 py-2 rounded-full text-xs sm:text-sm font-semibold border transition-colors bg-white text-charcoal border-hairline hover:border-ink/30 hover:text-ink"
+            >
+              GallivanterDom (7)
+            </button>
+            <button
+              type="button"
+              data-filter="desidom"
+              role="tab"
+              aria-selected="false"
+              class="press-tab px-4 py-2 rounded-full text-xs sm:text-sm font-semibold border transition-colors bg-white text-charcoal border-hairline hover:border-ink/30 hover:text-ink"
+            >
+              DesiDom (3)
+            </button>
+          </div>
+        </div>
+
+        <!-- 2-Column Editorial Press Grid (Rendered & Filtered via Vanilla JS) -->
+        <div id="press-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <!-- Press cards populated by script -->
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 5. THE TEAM (#team)                                                 -->
+    <!-- =================================================================== -->
+    <section id="team" class="bg-cream border-y border-hairline py-20 sm:py-24">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8">
+
+        <div class="max-w-2xl mb-14">
+          <p class="text-[11px] font-semibold uppercase tracking-[0.16em] text-crimson mb-2.5">
+            Who We Are
+          </p>
+          <h2 class="font-sans font-bold text-3xl sm:text-4xl text-ink tracking-[-0.02em] mb-3.5">
+            The <span class="font-serif italic font-medium">Team</span>
+          </h2>
+          <p class="text-charcoal text-base sm:text-[17px] leading-relaxed">
+            A focused, responsive operation keeping creative filmmaking on the road and brand partnerships running smoothly behind the scenes.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-7">
+
+          <!-- Team Card 1: Dom (Founder & Host — STRICTLY NO personal email) -->
+          <article class="bg-white rounded-xl border border-hairline p-7 sm:p-9 shadow-[0_2px_12px_rgba(18,22,38,0.03)] flex flex-col sm:flex-row items-start gap-6">
+            <div class="shrink-0">
+              <img
+                src="PP.jpg"
+                alt="Dom — Founder & Host"
+                class="w-24 h-24 rounded-full object-cover object-[center_20%] border border-hairline shadow-sm"
+                onerror="this.onerror=null; this.src='https://placehold.co/192x192/FAF9F7/121626?text=D';"
+              />
+            </div>
+
+            <div>
+              <p class="text-[11px] font-semibold uppercase tracking-[0.14em] text-gold mb-1">
+                Founder &amp; Host
+              </p>
+              <h3 class="font-sans font-bold text-2xl text-ink tracking-tight mb-3">
+                Dom
+              </h3>
+              <p class="text-charcoal text-[15px] leading-relaxed">
+                British filmmaker, storyteller, and host behind @GallivanterDom and @DesiDom. Focused on grounded, fair-minded documentary production covering railways, modern public transit, local food, and everyday culture across Europe and South Asia.
+              </p>
+            </div>
+          </article>
+
+          <!-- Team Card 2: Harlie (Partnerships Manager — Monogram Avatar, NO photo) -->
+          <article class="bg-white rounded-xl border border-hairline p-7 sm:p-9 shadow-[0_2px_12px_rgba(18,22,38,0.03)] flex flex-col sm:flex-row items-start gap-6">
+            <div class="shrink-0">
+              <div
+                class="w-24 h-24 rounded-full bg-crimson-soft border border-crimson/25 flex items-center justify-center shadow-sm"
+                aria-label="Harlie monogram"
+              >
+                <span class="font-serif italic font-semibold text-4xl text-crimson leading-none select-none">H</span>
+              </div>
+            </div>
+
+            <div class="min-w-0 flex-1">
+              <p class="text-[11px] font-semibold uppercase tracking-[0.14em] text-gold mb-1">
+                Partnerships Manager
+              </p>
+              <h3 class="font-sans font-bold text-2xl text-ink tracking-tight mb-3">
+                Harlie
+              </h3>
+              <p class="text-charcoal text-[15px] leading-relaxed mb-5">
+                Manages all commercial partnerships, YouTube mid-roll integrations, multi-video expedition campaigns, and press inquiries across all Gallivanter Media channels.
+              </p>
+              <a
+                href="mailto:Harlie@Gallivantermedia.com"
+                class="inline-flex items-center gap-2 text-sm font-semibold text-crimson hover:text-crimson-hover transition-colors break-all"
+              >
+                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                </svg>
+                <span>Harlie@Gallivantermedia.com</span>
+              </a>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 6. PARTNERSHIPS & CONTACT (#contact)                                -->
+    <!-- =================================================================== -->
+    <section id="contact" class="bg-white py-20 sm:py-24">
+      <div class="max-w-5xl mx-auto px-5 sm:px-8">
+
+        <div class="bg-cream rounded-2xl border border-hairline border-t-[3px] border-t-crimson p-8 sm:p-12 lg:p-14 shadow-[0_4px_24px_rgba(18,22,38,0.04)]">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+
+            <!-- Left Editorial Copy & Formats -->
+            <div class="lg:col-span-7">
+              <p class="text-[11px] font-semibold uppercase tracking-[0.16em] text-gold mb-2.5">
+                Partnerships &amp; Press Inquiries
+              </p>
+              <h2 class="font-sans font-bold text-3xl sm:text-4xl text-ink tracking-[-0.02em] leading-tight mb-4">
+                Work with <span class="font-serif italic font-medium">Gallivanter Media</span>
+              </h2>
+              <p class="text-charcoal text-[15px] sm:text-base leading-relaxed mb-7">
+                We partner with travel gear, rail, fintech, dining, and lifestyle brands that fit naturally into real journeys across Europe and South Asia.
+              </p>
+
+              <ul class="space-y-2.5 text-sm sm:text-[15px] text-ink">
+                <li class="flex items-start gap-2.5">
+                  <span class="mt-2 w-1.5 h-1.5 rounded-full bg-crimson shrink-0"></span>
+                  <span><strong class="font-semibold">60&ndash;90s YouTube Mid-Roll Integrations</strong> &mdash; natural, on-scene features woven into active episodes</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="mt-2 w-1.5 h-1.5 rounded-full bg-crimson shrink-0"></span>
+                  <span><strong class="font-semibold">Multi-Video Expedition Packages</strong> &mdash; recurring placements across European and Indian rail series</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="mt-2 w-1.5 h-1.5 rounded-full bg-crimson shrink-0"></span>
+                  <span><strong class="font-semibold">Cross-Platform Vertical Campaigns</strong> &mdash; YouTube Shorts, Instagram Reels, TikTok, Facebook &amp; Snapchat</span>
+                </li>
+              </ul>
+            </div>
+
+            <!-- Right Exclusive Contact Box -->
+            <div class="lg:col-span-5">
+              <div class="bg-white rounded-xl border border-hairline p-6 sm:p-7">
+                <p class="text-[11px] font-semibold uppercase tracking-[0.14em] text-gold mb-1.5">
+                  Exclusive Partnerships Desk
+                </p>
+                <p class="font-sans font-bold text-lg text-ink mb-1">
+                  Harlie &mdash; Partnerships Manager
+                </p>
+                <p class="text-sm font-medium text-crimson mb-6 break-all">
+                  Harlie@Gallivantermedia.com
+                </p>
+
+                <div class="flex flex-col gap-3">
+                  <a
+                    href="mailto:Harlie@Gallivantermedia.com?subject=Partnership%20Inquiry%20%E2%80%94%20Gallivanter%20Media"
+                    class="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-lg bg-crimson hover:bg-crimson-hover text-white font-semibold text-sm transition-colors shadow-sm"
+                  >
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                    </svg>
+                    <span>Email Harlie</span>
+                  </a>
+
+                  <button
+                    id="copy-email-btn"
+                    type="button"
+                    data-email="Harlie@Gallivantermedia.com"
+                    class="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg bg-white hover:bg-cream text-ink font-semibold text-sm border border-hairline hover:border-ink/30 transition-colors"
+                  >
+                    <svg class="w-4 h-4 text-charcoal" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                    </svg>
+                    <span id="copy-email-label">Copy Email</span>
+                  </button>
+                </div>
+
+                <p class="text-xs text-charcoal/80 text-center mt-4">
+                  Media kits &amp; live demographic snapshots available on request.
+                </p>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- 7. MINIMAL FOOTER                                                     -->
+  <!-- ===================================================================== -->
+  <footer class="bg-white border-t border-hairline">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 py-10">
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-6">
+
+        <div class="flex items-center gap-3">
+          <img
+            src="Gallivanter Modern Hybrid Logo nb 2x.jpg"
+            alt="Gallivanter Media Compass Logo"
+            class="gallivanter-logo h-9 w-9 object-contain shrink-0"
+            onerror="this.onerror=null; this.src='https://placehold.co/72x72/FAF9F7/9E3333?text=GM'; this.classList.add('rounded-full','border','border-hairline');"
+          />
+          <span class="text-sm text-charcoal font-medium">
+            &copy; 2026 Gallivanter Media
+          </span>
+        </div>
+
+        <nav class="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm text-charcoal" aria-label="Footer Navigation">
+          <a href="#home" class="hover:text-crimson transition-colors">Home</a>
+          <a href="#channels" class="hover:text-crimson transition-colors">Channels</a>
+          <a href="#press" class="hover:text-crimson transition-colors">Press</a>
+          <a href="#team" class="hover:text-crimson transition-colors">Team</a>
+          <a href="#contact" class="hover:text-crimson transition-colors">Contact</a>
+        </nav>
+
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- VANILLA JAVASCRIPT                                                    -->
+  <!-- 1. Canvas edge flood-fill to make the JPG logo's black background     -->
+  <!--    transparent cleanly (with circular fallback if cross-origin)       -->
+  <!-- 2. Press coverage rendering & filter tabs (all 10 exact articles)     -->
+  <!-- 3. Active navbar link highlight + mobile menu                         -->
+  <!-- 4. iFrame-safe Copy Email helper (document.execCommand('copy'))       -->
+  <!-- ===================================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      // ---------------------------------------------------------------------
+      // 1. LOGO BLACK-BACKGROUND REMOVAL HELPER (Corner Flood-Fill)
+      // ---------------------------------------------------------------------
+      // Because "Gallivanter Modern Hybrid Logo nb 2x.jpg" is a JPG with a
+      // pure-black (#000000) outer background, this BFS flood-fill starts
+      // strictly from the outer border pixels and removes connected black
+      // pixels (r < 20 && g < 20 && b < 20), leaving the dark navy interior
+      // of the compass emblem intact.
+      function removeOuterBlackBackground(imgEl) {
+        if (!imgEl || imgEl.dataset.bgProcessed === '1') return;
+
+        function applyCircularFallback() {
+          imgEl.classList.add('rounded-full', 'object-cover', 'border', 'border-hairline');
+          imgEl.classList.remove('object-contain');
+        }
+
+        function processImage() {
+          if (imgEl.dataset.bgProcessed === '1') return;
+          if (!imgEl.naturalWidth || !imgEl.naturalHeight) return;
+
+          var w = imgEl.naturalWidth;
+          var h = imgEl.naturalHeight;
+
+          try {
+            var canvas = document.createElement('canvas');
+            canvas.width = w;
+            canvas.height = h;
+            var ctx = canvas.getContext('2d');
+            if (!ctx) {
+              applyCircularFallback();
+              return;
+            }
+
+            ctx.drawImage(imgEl, 0, 0, w, h);
+            var imageData = ctx.getImageData(0, 0, w, h);
+            var data = imageData.data;
+
+            // If corners are already transparent (e.g., user swapped in a PNG), skip processing
+            if (data[3] === 0 && data[((w - 1) * 4) + 3] === 0) {
+              imgEl.dataset.bgProcessed = '1';
+              return;
+            }
+
+            // Verify outer border actually contains pure-black background before modifying
+            var isNearBlack = function (idx) {
+              var o = idx * 4;
+              return data[o] < 20 && data[o + 1] < 20 && data[o + 2] < 20;
+            };
+
+            var visited = new Uint8Array(w * h);
+            var queue = new Int32Array(w * h);
+            var head = 0;
+            var tail = 0;
+
+            var enqueueIfBlack = function (x, y) {
+              var idx = y * w + x;
+              if (!visited[idx] && isNearBlack(idx)) {
+                visited[idx] = 1;
+                queue[tail++] = idx;
+              }
+            };
+
+            // Seed flood-fill from all 4 outer edges
+            for (var x = 0; x < w; x++) {
+              enqueueIfBlack(x, 0);
+              enqueueIfBlack(x, h - 1);
+            }
+            for (var y = 0; y < h; y++) {
+              enqueueIfBlack(0, y);
+              enqueueIfBlack(w - 1, y);
+            }
+
+            // Fast 4-neighbor BFS flood-fill
+            while (head < tail) {
+              var current = queue[head++];
+              data[current * 4 + 3] = 0; // Make outer black pixel transparent
+
+              var cx = current % w;
+              var cy = (current - cx) / w;
+
+              if (cx > 0) enqueueIfBlack(cx - 1, cy);
+              if (cx < w - 1) enqueueIfBlack(cx + 1, cy);
+              if (cy > 0) enqueueIfBlack(cx, cy - 1);
+              if (cy < h - 1) enqueueIfBlack(cx, cy + 1);
+            }
+
+            // Subtle 1px edge anti-alias pass for very dark compression halo pixels touching transparent outer edge
+            if (tail > 0) {
+              for (var i = 0; i < tail; i++) {
+                var p = queue[i];
+                var px = p % w;
+                var py = (p - px) / w;
+                var neighbors = [];
+                if (px > 0) neighbors.push(p - 1);
+                if (px < w - 1) neighbors.push(p + 1);
+                if (py > 0) neighbors.push(p - w);
+                if (py < h - 1) neighbors.push(p + w);
+
+                for (var n = 0; n < neighbors.length; n++) {
+                  var nb = neighbors[n];
+                  if (!visited[nb]) {
+                    var no = nb * 4;
+                    var maxCh = Math.max(data[no], data[no + 1], data[no + 2]);
+                    if (maxCh < 38) {
+                      data[no + 3] = Math.min(data[no + 3], 60);
+                    }
+                  }
+                }
+              }
+
+              ctx.putImageData(imageData, 0, 0);
+              imgEl.dataset.bgProcessed = '1';
+              imgEl.src = canvas.toDataURL('image/png');
+            } else {
+              imgEl.dataset.bgProcessed = '1';
+            }
+          } catch (err) {
+            // Cross-origin canvas read blocked: gracefully frame the logo as a clean badge
+            imgEl.dataset.bgProcessed = '1';
+            applyCircularFallback();
+          }
+        }
+
+        if (imgEl.complete && imgEl.naturalWidth > 0) {
+          processImage();
+        } else {
+          imgEl.addEventListener('load', processImage, { once: true });
+        }
+      }
+
+      document.querySelectorAll('.gallivanter-logo').forEach(removeOuterBlackBackground);
+
+      // ---------------------------------------------------------------------
+      // 2. PRESS COVERAGE DATA (All 10 Exact Articles)
+      // ---------------------------------------------------------------------
+      var pressArticles = [
+        // DesiDom (3)
+        {
+          channelKey: 'desidom',
+          channelLabel: '@DesiDom',
+          outlet: 'NDTV',
+          headline: 'British Tourist Takes 29-Hour Indian Train Journey For Rs 5,461, Gives Indian Railways 10/10',
+          context: 'National Indian broadcast & digital feature highlighting Dom’s overnight First AC rail journey.',
+          url: 'https://www.ndtv.com/offbeat/british-tourist-takes-29-hour-indian-train-journey-for-rs-5-461-gives-indian-railways-10-10-12383549'
+        },
+        {
+          channelKey: 'desidom',
+          channelLabel: '@DesiDom',
+          outlet: 'The Economic Times',
+          headline: "'Zero complaints, 10/10': British tourist travels 29 hours from Mumbai to Amritsar, praises Indian Railways",
+          context: 'India’s leading financial daily covering the Mumbai-to-Amritsar sleeper experience.',
+          url: 'https://economictimes.indiatimes.com/news/new-updates/zero-complaints-10/10-british-tourist-travels-29-hours-from-mumbai-to-amritsar-praises-indian-railways/articleshow/136239780.cms'
+        },
+        {
+          channelKey: 'desidom',
+          channelLabel: '@DesiDom',
+          outlet: 'Navbharat Times',
+          headline: '29 Hours on an Indian Train for ₹5,461: British Tourist Gives Indian Railways 10/10',
+          context: 'Trending national coverage showcasing honest international perspectives on Indian rail.',
+          url: 'https://navbharattimes.indiatimes.com/viral/trending/british-tourist-found-indian-railways-10-10-after-29-hour-train-journey-for-just-5461/articleshow/136225911.cms'
+        },
+        // GallivanterDom (7)
+        {
+          channelKey: 'gallivanterdom',
+          channelLabel: '@GallivanterDom',
+          outlet: 'Onet Podróże',
+          headline: "British Traveller Shows Warsaw's Capsule Hostel — Internet Users Surprised",
+          context: 'Poland’s largest news portal covering Dom’s review of modern budget accommodation in Warsaw.',
+          url: 'https://www.onet.pl/turystyka/onetpodroze/brytyjczyk-pokazal-hostel-kapsulowy-w-warszawie-internauci-zaskoczeni/7qehpgh,07640b54'
+        },
+        {
+          channelKey: 'gallivanterdom',
+          channelLabel: '@GallivanterDom',
+          outlet: 'Gazeta Wyborcza',
+          headline: "If You See a Żabka, You Know You're in Poland: How Tourists View Polish Cities",
+          context: 'Major Polish daily featuring Dom’s perspective on urban retail and everyday life in the Tri-City.',
+          url: 'https://trojmiasto.wyborcza.pl/trojmiasto/7,35612,32287126,jesli-widzisz-zabke-to-znaczy-ze-jestes-w-polsce-jak-turysci.html'
+        },
+        {
+          channelKey: 'gallivanterdom',
+          channelLabel: '@GallivanterDom',
+          outlet: 'Wprost Podróże',
+          headline: "This Hotel in Poland Surprised a British Traveller: 'Surprisingly Spacious'",
+          context: 'Polish travel feature highlighting value and quality across Polish hospitality.',
+          url: 'https://podroze.wprost.pl/turystyka/12136267/ten-hotel-w-polsce-zaskoczyl-brytyjczyka-jest-zaskakujaco-duzo-miejsca.html'
+        },
+        {
+          channelKey: 'gallivanterdom',
+          channelLabel: '@GallivanterDom',
+          outlet: 'Gazeta.pl',
+          headline: "British Traveller Aboard Poland's Pendolino: What Surprised Him Most",
+          context: 'National feature comparing Polish high-speed PKP Intercity rail against British trains.',
+          url: 'https://g.pl/news/7,187455,32586860,brytyjczyk-na-pokladzie-pendolino-to-go-zaskoczylo-moje-brytyjskie.html'
+        },
+        {
+          channelKey: 'gallivanterdom',
+          channelLabel: '@GallivanterDom',
+          outlet: 'Wprost Podróże',
+          headline: "British Creator on the Pendolino from Warsaw to Kraków: 'Super Comfortable'",
+          context: 'Coverage of Dom’s Warsaw–Kraków Pendolino review and onboard dining experience.',
+          url: 'https://podroze.wprost.pl/turystyka/12246063/brytyjczyk-w-pendolino-z-warszawy-do-krakowa-super-wygodny.html'
+        },
+        {
+          channelKey: 'gallivanterdom',
+          channelLabel: '@GallivanterDom',
+          outlet: 'WP Finanse',
+          headline: "These Polish Convenience Stores Are a Hit With Tourists: 'Best Country in the World'",
+          context: 'Business & consumer feature spotlighting Polish convenience-store innovation through a British lens.',
+          url: 'https://finanse.wp.pl/te-polskie-sklepy-sa-hitem-wsrod-turystow-najlepszy-kraj-na-swiecie-7253956636010880a'
+        },
+        {
+          channelKey: 'gallivanterdom',
+          channelLabel: '@GallivanterDom',
+          outlet: 'Onet Podróże',
+          headline: "British Traveller Shows Lublin's Bus Station: 'Looks Like Singapore'",
+          context: 'Viral architectural & transit coverage of Lublin’s award-winning metropolitan transport hub.',
+          url: 'https://www.onet.pl/turystyka/onetpodroze/brytyjczyk-pokazal-dworzec-w-lublinie-wyglada-jak-singapur/krrs8yv,07640b54'
+        }
+      ];
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      var pressGrid = document.getElementById('press-grid');
+      var pressTabs = document.querySelectorAll('.press-tab');
+
+      function renderPress(filterKey) {
+        if (!pressGrid) return;
+
+        var items = filterKey === 'all'
+          ? pressArticles
+          : pressArticles.filter(function (a) { return a.channelKey === filterKey; });
+
+        pressGrid.innerHTML = '';
+
+        items.forEach(function (article) {
+          var isDesi = article.channelKey === 'desidom';
+          var tagClass = isDesi
+            ? 'bg-crimson-soft text-crimson border-crimson/20'
+            : 'bg-cream text-ink border-hairline';
+
+          var card = document.createElement('article');
+          card.className =
+            'group flex flex-col justify-between bg-white rounded-xl border border-hairline hover:border-crimson/40 p-6 sm:p-7 transition-all duration-200 hover:shadow-[0_6px_24px_rgba(18,22,38,0.05)]';
+
+          card.innerHTML =
+            '<div>' +
+              '<div class="flex flex-wrap items-center justify-between gap-2 mb-4">' +
+                '<span class="text-xs font-bold uppercase tracking-[0.1em] text-ink">' +
+                  escapeHtml(article.outlet) +
+                '</span>' +
+                '<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold border ' + tagClass + '">' +
+                  escapeHtml(article.channelLabel) +
+                '</span>' +
+              '</div>' +
+              '<h3 class="font-sans font-bold text-[17px] sm:text-lg text-ink group-hover:text-crimson leading-snug tracking-tight transition-colors mb-2.5">' +
+                '<a href="' + escapeHtml(article.url) + '" target="_blank" rel="noopener noreferrer" class="focus:outline-none">' +
+                  escapeHtml(article.headline) +
+                '</a>' +
+              '</h3>' +
+              '<p class="text-sm text-charcoal leading-relaxed mb-5">' +
+                escapeHtml(article.context) +
+              '</p>' +
+            '</div>' +
+            '<div class="pt-4 border-t border-hairline/80">' +
+              '<a href="' + escapeHtml(article.url) + '" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-semibold text-crimson hover:text-crimson-hover transition-colors">' +
+                '<span>Read Article</span>' +
+                '<span aria-hidden="true">&#8599;</span>' +
+              '</a>' +
+            '</div>';
+
+          pressGrid.appendChild(card);
+        });
+      }
+
+      pressTabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          var selected = tab.getAttribute('data-filter');
+
+          pressTabs.forEach(function (btn) {
+            var active = btn === tab;
+            btn.setAttribute('aria-selected', active ? 'true' : 'false');
+            if (active) {
+              btn.classList.add('bg-crimson', 'text-white', 'border-crimson');
+              btn.classList.remove('bg-white', 'text-charcoal', 'border-hairline', 'hover:border-ink/30', 'hover:text-ink');
+            } else {
+              btn.classList.remove('bg-crimson', 'text-white', 'border-crimson');
+              btn.classList.add('bg-white', 'text-charcoal', 'border-hairline', 'hover:border-ink/30', 'hover:text-ink');
+            }
+          });
+
+          renderPress(selected);
+        });
+      });
+
+      renderPress('all');
+
+      // ---------------------------------------------------------------------
+      // 3. MOBILE MENU & ACTIVE NAV STATE ON SCROLL
+      // ---------------------------------------------------------------------
+      var mobileBtn = document.getElementById('mobile-menu-btn');
+      var mobileMenu = document.getElementById('mobile-menu');
+      var iconHamburger = document.getElementById('icon-hamburger');
+      var iconClose = document.getElementById('icon-close');
+      var mobileLinks = document.querySelectorAll('.mobile-link');
+
+      function setMenuOpen(open) {
+        if (!mobileMenu || !mobileBtn) return;
+        mobileMenu.classList.toggle('hidden', !open);
+        iconHamburger.classList.toggle('hidden', open);
+        iconClose.classList.toggle('hidden', !open);
+        mobileBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      }
+
+      if (mobileBtn) {
+        mobileBtn.addEventListener('click', function () {
+          setMenuOpen(mobileMenu.classList.contains('hidden'));
+        });
+      }
+
+      mobileLinks.forEach(function (link) {
+        link.addEventListener('click', function () {
+          setMenuOpen(false);
+        });
+      });
+
+      // Highlight active desktop nav link smoothly as user scrolls
+      var navLinks = document.querySelectorAll('.nav-link');
+      var sections = ['home', 'channels', 'press', 'team', 'contact'];
+
+      function updateActiveNav() {
+        var scrollPos = window.scrollY + 140;
+        var currentId = 'home';
+
+        for (var i = 0; i < sections.length; i++) {
+          var sec = document.getElementById(sections[i]);
+          if (sec && sec.offsetTop <= scrollPos) {
+            currentId = sections[i];
+          }
+        }
+
+        navLinks.forEach(function (link) {
+          var isCurrent = link.getAttribute('data-nav') === currentId;
+          link.classList.toggle('text-crimson', isCurrent);
+          link.classList.toggle('font-semibold', isCurrent);
+          link.classList.toggle('text-ink', !isCurrent);
+          link.classList.toggle('font-medium', !isCurrent);
+        });
+      }
+
+      window.addEventListener('scroll', updateActiveNav, { passive: true });
+
+      // ---------------------------------------------------------------------
+      // 4. COPY EMAIL TO CLIPBOARD (iFrame-safe using execCommand)
+      // ---------------------------------------------------------------------
+      var copyBtn = document.getElementById('copy-email-btn');
+      var copyLabel = document.getElementById('copy-email-label');
+
+      function copyToClipboard(text) {
+        var el = document.createElement('textarea');
+        el.value = text;
+        el.setAttribute('readonly', '');
+        el.style.position = 'fixed';
+        el.style.left = '-9999px';
+        document.body.appendChild(el);
+        el.select();
+        var ok = false;
+        try {
+          ok = document.execCommand('copy');
+        } catch (e) {
+          ok = false;
+        }
+        document.body.removeChild(el);
+        return ok;
+      }
+
+      if (copyBtn && copyLabel) {
+        copyBtn.addEventListener('click', function () {
+          var email = copyBtn.getAttribute('data-email') || 'Harlie@Gallivantermedia.com';
+          if (copyToClipboard(email)) {
+            copyLabel.textContent = 'Copied!';
+            copyBtn.classList.add('border-crimson', 'text-crimson', 'bg-crimson-soft');
+            setTimeout(function () {
+              copyLabel.textContent = 'Copy Email';
+              copyBtn.classList.remove('border-crimson', 'text-crimson', 'bg-crimson-soft');
+            }, 2200);
+          }
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
